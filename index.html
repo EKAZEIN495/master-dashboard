@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="jw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="questions.html">Pertanyaan</a>
+        <a href="quotes.html">Quotes</a>
+    </nav>
+    
+    <div class="container">
+        <header>
+            <h1>Dashboard Koe</h1>
+            <div class="mode-toggle">
+                <button id="toggle-mode">Switch Mode (Saiki: Light)</button>
+            </div>
+        </header>
+        
+        <section class="dashboard-section active">
+            <div class="dashboard-box">
+                <img src="img/Allah is watching _3.jpg" alt="Quote Islami">
+                <p>terlalu sibuk dengan dunia hingga lupa akan tuhanya</p>
+                <span>narasi tuhan</span>
+            </div>
+            <!-- Tambah export/import kanggo kabeh data -->
+            <div class="data-controls">
+                <button id="export-data">Export Data (JSON)</button>
+                <input type="file" id="import-data" accept=".json">
+                <button id="import-btn">Import Data</button>
+            </div>
+        </section>
+        
+        <div id="toast-notification" class="toast"></div>
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Item</h2>
+                <input type="text" id="modal-question" placeholder="Pertanyaan...">
+                <textarea id="modal-answer" placeholder="Jawaban..."></textarea>
+                <button id="save-modal">Simpen</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Init dashboard
+        initMode();
+        // Export/import shared
+        handleExportImport();
+    </script>
+</body>
+</html>

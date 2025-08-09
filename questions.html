@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="jw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertanyaan</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="questions.html">Pertanyaan</a>
+        <a href="quotes.html">Quotes</a>
+    </nav>
+    
+    <div class="container">
+        <header>
+            <h1>Daftar Pertanyaan</h1>
+            <div class="mode-toggle">
+                <button id="toggle-mode">Switch Mode (Saiki: Light)</button>
+            </div>
+        </header>
+        
+        <section class="questions-section active">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Cari pertanyaan realtime...">
+                <select id="sort-select">
+                    <option value="date-desc">Sort by Date (Anyar Dhisik)</option>
+                    <option value="date-asc">Sort by Date (Lawas Dhisik)</option>
+                    <option value="alpha">Sort by Alphabet</option>
+                </select>
+            </div>
+            <div class="add-question">
+                <h2>Tambah Pertanyaan Anyar</h2>
+                <input type="text" id="new-question" placeholder="Tulis pertanyaan mu kene..." required minlength="5">
+                <textarea id="new-answer" placeholder="Tulis jawabane kene..." required minlength="10"></textarea>
+                <button id="add-btn">Tambah</button>
+            </div>
+            <div class="questions-list">
+                <h2>Daftar Pertanyaan</h2>
+                <div id="questions-container" class="draggable"></div>
+                <div class="pagination">
+                    <button id="prev-page">Previous</button>
+                    <span id="page-info">1 / 1</span>
+                    <button id="next-page">Next</button>
+                </div>
+            </div>
+        </section>
+        
+        <div id="toast-notification" class="toast"></div>
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Pertanyaan</h2>
+                <input type="text" id="modal-question" placeholder="Pertanyaan...">
+                <textarea id="modal-answer" placeholder="Jawaban..."></textarea>
+                <button id="save-modal">Simpen</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Init questions
+        initMode();
+        renderQuestions();
+        document.getElementById('add-btn').addEventListener('click', addQuestion);
+        document.getElementById('search-input').addEventListener('input', () => renderQuestions());
+        document.getElementById('sort-select').addEventListener('change', () => renderQuestions());
+        setupPagination();
+        setupDragAndDrop('questions-container', questions, 'questions');
+    </script>
+</body>
+</html>

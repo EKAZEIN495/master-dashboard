@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="jw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="questions.html">Pertanyaan</a>
+        <a href="quotes.html">Quotes</a>
+    </nav>
+    
+    <div class="container">
+        <header>
+            <h1>Quotes Koe</h1>
+            <div class="mode-toggle">
+                <button id="toggle-mode">Switch Mode (Saiki: Light)</button>
+            </div>
+        </header>
+        
+        <section class="quotes-section active">
+            <div class="quotes-options">
+                <button id="quotes-text-btn">Quotes Teks</button>
+                <button id="quotes-video-btn">Quotes Video</button>
+            </div>
+            
+            <div id="quotes-text" class="quotes-sub">
+                <h2>Tambah Quotes Teks</h2>
+                <textarea id="new-text-quote" placeholder="Tulis quotes teks mu kene..." required minlength="10"></textarea>
+                <button id="add-text-quote-btn">Tambah</button>
+                <div id="text-quotes-container" class="draggable"></div>
+            </div>
+            
+            <div id="quotes-video" class="quotes-sub" style="display: none;">
+                <h2>Tambah Quotes Video (URL)</h2>
+                <input type="file" id="new-video-file" accept="video/*" required>
+
+                <button id="add-video-quote-btn">Tambah</button>
+                <div id="video-quotes-container" class="draggable"></div>
+            </div>
+        </section>
+        
+        <div id="toast-notification" class="toast"></div>
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Quote</h2>
+                <textarea id="modal-quote" placeholder="Quote..."></textarea>
+                <button id="save-modal">Simpen</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Init quotes
+        initMode();
+        document.getElementById('quotes-text-btn').addEventListener('click', () => switchQuotesSub('text'));
+        document.getElementById('quotes-video-btn').addEventListener('click', () => switchQuotesSub('video'));
+        switchQuotesSub('text'); // Default teks
+        setupDragAndDrop('text-quotes-container', textQuotes, 'textQuotes');
+        setupDragAndDrop('video-quotes-container', videoQuotes, 'videoQuotes');
+    </script>
+</body>
+</html>
